@@ -29,3 +29,16 @@ sudo systemctl restart systemd-resolved
 **Check:** Confirm that websites load again.
 
 **Note:** Requires `systemd-resolved` to be in use.
+
+## External monitor stays dim despite brightness being at 100%
+Restart KDE Plasma’s power-management service to restore brightness.
+
+Applies to: KDE Plasma when an external monitor stays dim even though the brightness slider shows 100%.
+```bash
+systemctl --user restart plasma-powerdevil.service
+```
+Check: Confirm that the monitor returns to its normal brightness.
+
+Prevention: Try setting System Settings → Power Management → Display and Brightness → Dim automatically → Never, then click Apply.
+
+Note: This workaround restored brightness on my system.
